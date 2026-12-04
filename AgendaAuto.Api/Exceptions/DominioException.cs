@@ -43,3 +43,11 @@ public class AcessoNegadoException : DominioException
     public override int StatusCode => StatusCodes.Status403Forbidden;
     public override string Titulo => "Acesso negado";
 }
+
+/// <summary>Credenciais inválidas ou usuário não identificado (401).</summary>
+public class NaoAutenticadoException : DominioException
+{
+    public NaoAutenticadoException(string mensagem) : base(mensagem) { }
+    public override int StatusCode => StatusCodes.Status401Unauthorized;
+    public override string Titulo => "Não autenticado";
+}

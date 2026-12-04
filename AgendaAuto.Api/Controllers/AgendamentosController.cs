@@ -1,13 +1,17 @@
 using AgendaAuto.Api.DTOs;
 using AgendaAuto.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AgendaAuto.Api.Controllers;
 
 /// <summary>Agendamentos de revisão. Admin vê e altera todos; Cliente, apenas os dos seus veículos.</summary>
 [ApiController]
+[Authorize]
 [Route("api/agendamentos")]
 [Produces("application/json")]
+// Vale para todas as ações: erro inesperado devolve 500 em ProblemDetails.
+[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
 public class AgendamentosController : ControllerBase
 {
     private readonly IAgendamentoService _service;

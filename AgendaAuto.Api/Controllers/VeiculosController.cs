@@ -1,13 +1,17 @@
 using AgendaAuto.Api.DTOs;
 using AgendaAuto.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AgendaAuto.Api.Controllers;
 
 /// <summary>Veículos. Admin vê e altera todos; Cliente, apenas os próprios.</summary>
 [ApiController]
+[Authorize]
 [Route("api/veiculos")]
 [Produces("application/json")]
+// Vale para todas as ações: erro inesperado devolve 500 em ProblemDetails.
+[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
 public class VeiculosController : ControllerBase
 {
     private readonly IVeiculoService _service;

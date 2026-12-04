@@ -1,13 +1,17 @@
 using AgendaAuto.Api.DTOs;
 using AgendaAuto.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AgendaAuto.Api.Controllers;
 
 /// <summary>Serviços da oficina. Qualquer usuário autenticado lista os ativos; só o Admin gerencia.</summary>
 [ApiController]
+[Authorize]
 [Route("api/servicos")]
 [Produces("application/json")]
+// Vale para todas as ações: erro inesperado devolve 500 em ProblemDetails.
+[ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
 public class ServicosController : ControllerBase
 {
     private readonly IServicoService _service;
@@ -37,6 +41,7 @@ public class ServicosController : ControllerBase
     /// <response code="400">Dados inválidos.</response>
     /// <response code="403">Usuário não é Admin.</response>
     [HttpPost]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType(typeof(ServicoRespostaDto), StatusCodes.Status201Created)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
@@ -53,6 +58,7 @@ public class ServicosController : ControllerBase
     /// <response code="403">Usuário não é Admin.</response>
     /// <response code="404">Serviço não existe.</response>
     [HttpPut("{id:int}")]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType(typeof(ServicoRespostaDto), StatusCodes.Status200OK)]
     [ProducesResponseType(typeof(ValidationProblemDetails), StatusCodes.Status400BadRequest)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
@@ -67,6 +73,7 @@ public class ServicosController : ControllerBase
     /// <response code="404">Serviço não existe.</response>
     /// <response code="409">O serviço possui agendamentos.</response>
     [HttpDelete("{id:int}")]
+    [Authorize(Roles = "Admin")]
     [ProducesResponseType(StatusCodes.Status204NoContent)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status403Forbidden)]

@@ -149,8 +149,8 @@ public class AgendamentoService : IAgendamentoService
         if (dataHora.Minute != 0 || dataHora.Second != 0 || dataHora.Millisecond != 0)
             throw new RegraNegocioException("Os agendamentos começam sempre em hora cheia (ex.: 09:00).");
 
-        if (dataHora.TimeOfDay < Abertura)
-            throw new RegraNegocioException("O atendimento começa às 8h.");
+        if (dataHora.TimeOfDay < Abertura || dataHora.TimeOfDay >= Fechamento)
+            throw new RegraNegocioException("O atendimento é das 8h às 18h.");
 
         var fim = dataHora.AddMinutes(duracaoMinutos);
         if (fim > dataHora.Date.Add(Fechamento))

@@ -4,6 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Gera o XML dos comentários /// para o Swagger; 1591 = aviso de membro público sem comentário. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
     <UserSecretsId>af9524fe-1676-45c7-a477-9aebc4abb0f8</UserSecretsId>
   </PropertyGroup>
 
