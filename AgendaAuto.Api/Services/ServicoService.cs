@@ -59,7 +59,7 @@ public class ServicoService : IServicoService
         var servico = await _servicos.ObterPorIdAsync(id)
             ?? throw new NaoEncontradoException($"Serviço {id} não encontrado.");
         if (await _agendamentos.ExisteParaServicoAsync(id))
-            throw new ConflitoException("O serviço possui agendamentos e não pode ser excluído. Desative-o (Ativo = false).");
+            throw new ConflitoException("O serviço possui agendamentos e não pode ser excluído. Em vez disso, desative-o para que não receba novos agendamentos.");
         await _servicos.RemoverAsync(servico);
     }
 

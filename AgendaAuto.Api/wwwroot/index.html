@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgendaAuto · Agendamento de revisões</title>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+        crossorigin="anonymous">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<!-- ===== Barra de navegação ===== -->
+<nav class="navbar navbar-expand-md navbar-dark bg-aa sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="#agendamentos">
+      <span class="brand-mark" aria-hidden="true"></span> AgendaAuto
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto d-none" id="menu-links">
+        <li class="nav-item"><a class="nav-link" href="#agendamentos" data-view="agendamentos">Agendamentos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#veiculos" data-view="veiculos">Meus veículos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#servicos" data-view="servicos">Serviços</a></li>
+      </ul>
+      <div class="d-none align-items-center gap-2 text-light" id="menu-usuario">
+        <span id="usuario-nome" class="small"></span>
+        <span id="usuario-perfil" class="badge"></span>
+        <button class="btn btn-sm btn-outline-light ms-md-2" id="btn-sair" type="button">Sair</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4">
+
+  <!-- ===== Login e cadastro ===== -->
+  <section id="view-auth" class="view d-none">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+        <div class="text-center mb-4">
+          <h1 class="h3 fw-semibold mb-1">Agende a revisão do seu veículo</h1>
+          <p class="text-body-secondary mb-0">Escolha o serviço, o dia e o horário. Sem telefonema.</p>
+        </div>
+        <div class="card shadow-sm">
+          <div class="card-header bg-body">
+            <ul class="nav nav-tabs card-header-tabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#aba-login" type="button" role="tab">Entrar</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#aba-cadastro" type="button" role="tab">Criar conta</button>
+              </li>
+            </ul>
+          </div>
+          <div class="card-body tab-content">
+            <div class="tab-pane fade show active" id="aba-login" role="tabpanel">
+              <form id="form-login" novalidate>
+                <div class="erros"></div>
+                <div class="mb-3">
+                  <label for="login-email" class="form-label">E-mail</label>
+                  <input type="email" class="form-control" id="login-email" name="email" required autocomplete="username">
+                </div>
+                <div class="mb-3">
+                  <label for="login-senha" class="form-label">Senha</label>
+                  <input type="password" class="form-control" id="login-senha" name="senha" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-aa w-100">Entrar</button>
+              </form>
+            </div>
+            <div class="tab-pane fade" id="aba-cadastro" role="tabpanel">
+              <form id="form-cadastro" novalidate>
+                <div class="erros"></div>
+                <div class="mb-3">
+                  <label for="cad-nome" class="form-label">Nome</label>
+                  <input type="text" class="form-control" id="cad-nome" name="nome" required minlength="3" maxlength="100" autocomplete="name">
+                </div>
+                <div class="mb-3">
+                  <label for="cad-email" class="form-label">E-mail</label>
+                  <input type="email" class="form-control" id="cad-email" name="email" required maxlength="150" autocomplete="email">
+                </div>
+                <div class="mb-3">
+                  <label for="cad-senha" class="form-label">Senha</label>
+                  <input type="password" class="form-control" id="cad-senha" name="senha" required minlength="8" maxlength="100" autocomplete="new-password">
+                  <div class="form-text">Mínimo de 8 caracteres.</div>
+                </div>
+                <button type="submit" class="btn btn-aa w-100">Criar conta</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Agendamentos ===== -->
+  <section id="view-agendamentos" class="view d-none">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+      <div>
+        <h1 class="h4 mb-1">Agendamentos</h1>
+        <p class="text-body-secondary small mb-0" id="agendamentos-sub">Segunda a sábado, das 8h às 18h.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <select class="form-select form-select-sm w-auto" id="filtro-veiculo" aria-label="Filtrar por veículo">
+          <option value="">Todos os veículos</option>
+        </select>
+        <button class="btn btn-aa btn-sm" id="btn-novo-agendamento" type="button">Novo agendamento</button>
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Data</th><th>Horário</th><th>Veículo</th><th>Serviço</th><th>Status</th><th>Observação</th>
+              <th class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-agendamentos"></tbody>
+        </table>
+      </div>
+      <div class="vazio d-none" id="vazio-agendamentos">Nenhum agendamento encontrado.</div>
+    </div>
+  </section>
+
+  <!-- ===== Veículos ===== -->
+  <section id="view-veiculos" class="view d-none">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+      <div>
+        <h1 class="h4 mb-1" id="veiculos-titulo">Meus veículos</h1>
+        <p class="text-body-secondary small mb-0">Placas no formato antigo (ABC-1234) ou Mercosul (ABC1D23).</p>
+      </div>
+      <button class="btn btn-aa btn-sm" id="btn-novo-veiculo" type="button">Novo veículo</button>
+    </div>
+    <div class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Placa</th><th>Modelo</th><th>Ano</th><th>Quilometragem</th>
+              <th class="so-admin d-none">Proprietário</th>
+              <th class="text-end">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-veiculos"></tbody>
+        </table>
+      </div>
+      <div class="vazio d-none" id="vazio-veiculos">Nenhum veículo cadastrado ainda.</div>
+    </div>
+  </section>
+
+  <!-- ===== Serviços ===== -->
+  <section id="view-servicos" class="view d-none">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+      <div>
+        <h1 class="h4 mb-1">Serviços</h1>
+        <p class="text-body-secondary small mb-0" id="servicos-sub">Serviços disponíveis para agendamento.</p>
+      </div>
+      <button class="btn btn-aa btn-sm so-admin d-none" id="btn-novo-servico" type="button">Novo serviço</button>
+    </div>
+    <div class="card shadow-sm">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Serviço</th><th>Descrição</th><th class="text-end">Preço</th><th class="text-end">Duração</th>
+              <th class="so-admin d-none">Situação</th>
+              <th class="text-end so-admin d-none">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-servicos"></tbody>
+        </table>
+      </div>
+      <div class="vazio d-none" id="vazio-servicos">Nenhum serviço cadastrado.</div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Modal: agendamento ===== -->
+<div class="modal fade" id="modal-agendamento" tabindex="-1" aria-labelledby="titulo-agendamento" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="form-agendamento" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="titulo-agendamento">Novo agendamento</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="erros"></div>
+        <div class="mb-3">
+          <label for="ag-veiculo" class="form-label">Veículo</label>
+          <select class="form-select" id="ag-veiculo" required></select>
+        </div>
+        <div class="mb-3">
+          <label for="ag-servico" class="form-label">Serviço</label>
+          <select class="form-select" id="ag-servico" required></select>
+          <div class="form-text" id="ag-servico-info"></div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-7">
+            <label for="ag-data" class="form-label">Data</label>
+            <input type="date" class="form-control" id="ag-data" required>
+          </div>
+          <div class="col-5">
+            <label for="ag-hora" class="form-label">Horário</label>
+            <select class="form-select" id="ag-hora" required></select>
+          </div>
+        </div>
+        <div class="mb-3 d-none" id="ag-status-grupo">
+          <label for="ag-status" class="form-label">Status</label>
+          <select class="form-select" id="ag-status">
+            <option value="Agendado">Agendado</option>
+            <option value="Cancelado">Cancelado</option>
+            <option value="Concluido" id="ag-opcao-concluido">Concluído (somente Admin)</option>
+          </select>
+        </div>
+        <div>
+          <label for="ag-observacao" class="form-label">Observação <span class="text-body-secondary">(opcional)</span></label>
+          <textarea class="form-control" id="ag-observacao" rows="2" maxlength="500"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Voltar</button>
+        <button type="submit" class="btn btn-aa">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Modal: veículo ===== -->
+<div class="modal fade" id="modal-veiculo" tabindex="-1" aria-labelledby="titulo-veiculo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="form-veiculo" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="titulo-veiculo">Novo veículo</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="erros"></div>
+        <div class="row g-3">
+          <div class="col-6">
+            <label for="ve-placa" class="form-label">Placa</label>
+            <input type="text" class="form-control text-uppercase" id="ve-placa" required maxlength="8"
+                   pattern="[A-Za-z]{3}-?[0-9][A-Za-z0-9][0-9]{2}" placeholder="ABC1D23">
+          </div>
+          <div class="col-6">
+            <label for="ve-ano" class="form-label">Ano</label>
+            <input type="number" class="form-control" id="ve-ano" required min="1950" max="2100">
+          </div>
+          <div class="col-12">
+            <label for="ve-modelo" class="form-label">Modelo</label>
+            <input type="text" class="form-control" id="ve-modelo" required minlength="2" maxlength="80">
+          </div>
+          <div class="col-6">
+            <label for="ve-km" class="form-label">Quilometragem</label>
+            <input type="number" class="form-control" id="ve-km" required min="0" max="2000000">
+          </div>
+          <div class="col-6 so-admin d-none" id="ve-dono-grupo">
+            <label for="ve-dono" class="form-label">ID do proprietário</label>
+            <input type="number" class="form-control" id="ve-dono" min="1" placeholder="Você">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Voltar</button>
+        <button type="submit" class="btn btn-aa">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Modal: serviço (Admin) ===== -->
+<div class="modal fade" id="modal-servico" tabindex="-1" aria-labelledby="titulo-servico" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="form-servico" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="titulo-servico">Novo serviço</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="erros"></div>
+        <div class="mb-3">
+          <label for="se-nome" class="form-label">Nome</label>
+          <input type="text" class="form-control" id="se-nome" required minlength="3" maxlength="100">
+        </div>
+        <div class="mb-3">
+          <label for="se-descricao" class="form-label">Descrição</label>
+          <textarea class="form-control" id="se-descricao" rows="2" maxlength="500"></textarea>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-6">
+            <label for="se-preco" class="form-label">Preço (R$)</label>
+            <input type="number" class="form-control" id="se-preco" required min="0.01" max="100000" step="0.01">
+          </div>
+          <div class="col-6">
+            <label for="se-duracao" class="form-label">Duração (min)</label>
+            <input type="number" class="form-control" id="se-duracao" required min="15" max="600" step="15">
+          </div>
+        </div>
+        <div class="form-check form-switch">
+          <input class="form-check-input" type="checkbox" role="switch" id="se-ativo" checked>
+          <label class="form-check-label" for="se-ativo">Disponível para agendamento</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Voltar</button>
+        <button type="submit" class="btn btn-aa">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ===== Modal: confirmação ===== -->
+<div class="modal fade" id="modal-confirmar" tabindex="-1" aria-labelledby="titulo-confirmar" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="titulo-confirmar">Confirmar</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body" id="texto-confirmar"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Voltar</button>
+        <button type="button" class="btn btn-danger" id="btn-confirmar">Confirmar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Mensagens (toasts) ===== -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
