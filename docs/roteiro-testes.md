@@ -123,14 +123,10 @@ veículos com histórico; serviços; menus diferentes para Admin e Cliente; tela
 | `16-swagger-403-acesso-negado.jpg` | Veículo de outro cliente → 403 |
 | `17-swagger-400-placa-invalida.jpg` | Placa inválida → 400 |
 | `18-swagger-documentacao-endpoint.jpg` | Resumo, regras e exemplo de um endpoint |
+| `19-interface-admin-agendamentos.jpg` | Admin vê os agendamentos de todos os clientes, com o botão **Concluir** |
+| `20-interface-admin-servicos.jpg` | Serviços na visão do Admin: situação, **Novo serviço**, **Editar** e **Excluir** |
+| `21-interface-admin-novo-servico.jpg` | Modal de novo serviço preenchido |
+| `22-interface-admin-confirmar-exclusao-servico.jpg` | Confirmação antes de excluir um serviço, avisando para desativar se houver agendamentos |
+| `23-interface-admin-veiculos.jpg` | Veículos de todos os clientes, com a coluna Proprietário |
 
-### Prints que você precisa tirar logado como Admin
-
-Os prints acima são da cliente Maria. A senha do Admin é a sua senha pessoal, então eu não a digitei no
-navegador. Faça login como `admin@agendaauto.local` em http://localhost:5171 e salve em `docs/evidencias/`:
-
-1. `19-interface-admin-agendamentos.jpg` — tela de Agendamentos (o Admin vê os agendamentos de todos os clientes e o botão **Concluir**).
-2. `20-interface-admin-servicos.jpg` — tela de Serviços com os botões **Novo serviço**, **Editar** e **Excluir**.
-3. `21-interface-admin-novo-servico.jpg` — modal de novo serviço preenchido.
-4. `22-interface-admin-excluir-servico-409.jpg` — mensagem ao tentar excluir um serviço que tem agendamentos.
-5. `23-interface-admin-veiculos.jpg` — veículos de todos os clientes, com a coluna de proprietário.
+A recusa da exclusão de serviço com agendamentos (409) está comprovada pelo caso T18 acima.
